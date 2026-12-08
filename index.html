@@ -139,6 +139,19 @@
     .btn { width: 100%; justify-content: center; }
     nav .btn { width: auto; }
   }
+  .zoom { cursor: zoom-in; }
+  .viewer { border: none; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+  .viewer::backdrop { background: rgba(5,5,8,.88); backdrop-filter: blur(6px); }
+  .viewer[open] { display: grid; place-items: center; }
+  .viewer figure { margin: 0; display: grid; gap: 14px; justify-items: center; }
+  .viewer img { max-width: min(1400px, 88vw); max-height: 78vh; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9); }
+  .viewer figcaption { color: var(--muted); font-size: 15px; text-align: center; }
+  .viewer button { position: fixed; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20,20,26,.85); color: var(--text); font-size: 26px; line-height: 1; cursor: pointer; transition: background .2s, border-color .2s; }
+  .viewer button:hover { background: var(--red); border-color: var(--red); }
+  .viewer .prev { left: 24px; top: 50%; translate: 0 -50%; }
+  .viewer .next { right: 24px; top: 50%; translate: 0 -50%; }
+  .viewer .close { right: 24px; top: 24px; width: 44px; height: 44px; font-size: 22px; }
+  @media (max-width: 560px) { .viewer .prev, .viewer .next { top: auto; bottom: 20px; translate: none; } .viewer img { max-width: 94vw; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -197,7 +210,7 @@
     </div>
     <div class="window">
       <div class="window-bar"><img src="logo.png" alt="">Kernix · Inicio</div>
-      <img class="shot" src="img/home.webp" width="1896" height="1141" alt="Pantalla de inicio de Kernix con el puntaje de salud del equipo y lo que se puede mejorar">
+      <a class="zoom" href="img/home.webp"><img class="shot" src="img/home.webp" width="1896" height="1141" alt="Pantalla de inicio de Kernix con el puntaje de salud del equipo y lo que se puede mejorar"></a>
     </div>
   </div>
 </section>
@@ -227,9 +240,9 @@
     <h2>Así se ve Kernix.</h2>
     <p class="section-lead">Capturas reales del programa, en modo oscuro. Tocá una para verla en grande.</p>
     <div class="gallery">
-      <figure><a href="img/benchmark.webp"><img class="shot" src="img/benchmark.webp" width="1896" height="1141" loading="lazy" alt="Benchmark de Kernix comparando el puntaje antes y después de optimizar"></a><figcaption><b>Benchmark</b>Medí antes y después de optimizar y mirá cuánto mejoró.</figcaption></figure>
-      <figure><a href="img/cleanup.webp"><img class="shot" src="img/cleanup.webp" width="1896" height="1141" loading="lazy" alt="Limpieza de Kernix con el espacio que se puede liberar"></a><figcaption><b>Limpieza</b>Cuánto ocupa cada cosa, y vos elegís qué borrar.</figcaption></figure>
-      <figure><a href="img/privacy.webp"><img class="shot" src="img/privacy.webp" width="1896" height="1141" loading="lazy" alt="Privacidad de Kernix con las opciones para que Windows no mande datos"></a><figcaption><b>Privacidad</b>Cada opción explicada en simple, con un interruptor.</figcaption></figure>
+      <figure><a class="zoom" href="img/benchmark.webp"><img class="shot" src="img/benchmark.webp" width="1896" height="1141" loading="lazy" alt="Benchmark de Kernix comparando el puntaje antes y después de optimizar"></a><figcaption><b>Benchmark</b>Medí antes y después de optimizar y mirá cuánto mejoró.</figcaption></figure>
+      <figure><a class="zoom" href="img/cleanup.webp"><img class="shot" src="img/cleanup.webp" width="1896" height="1141" loading="lazy" alt="Limpieza de Kernix con el espacio que se puede liberar"></a><figcaption><b>Limpieza</b>Cuánto ocupa cada cosa, y vos elegís qué borrar.</figcaption></figure>
+      <figure><a class="zoom" href="img/privacy.webp"><img class="shot" src="img/privacy.webp" width="1896" height="1141" loading="lazy" alt="Privacidad de Kernix con las opciones para que Windows no mande datos"></a><figcaption><b>Privacidad</b>Cada opción explicada en simple, con un interruptor.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -283,6 +296,13 @@
   </div>
 </footer>
 
+<dialog class="viewer" aria-label="Capturas de Kernix">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="prev" type="button" aria-label="Anterior">&#8249;</button>
+  <button class="next" type="button" aria-label="Siguiente">&#8250;</button>
+  <button class="close" type="button" aria-label="Cerrar">&#10005;</button>
+</dialog>
+
 <script>
   // Muestra la última versión publicada (si GitHub no responde, queda la escrita en la página).
   fetch("https://api.github.com/repos/imaxidev/imd-opti-releases/releases/latest")
@@ -294,6 +314,30 @@
     })
     .catch(() => {});
   document.getElementById("year").textContent = new Date().getFullYear();
+  // Visor de capturas: se abre en la misma página y se pasa con las flechas (o el teclado).
+  const viewer = document.querySelector(".viewer");
+  const shots = [...document.querySelectorAll("a.zoom")];
+  let current = 0;
+  const show = index => {
+    current = (index + shots.length) % shots.length;
+    const image = shots[current].querySelector("img");
+    viewer.querySelector("img").src = shots[current].href;
+    viewer.querySelector("img").alt = image.alt;
+    viewer.querySelector("figcaption").textContent = image.alt + " · " + (current + 1) + " de " + shots.length;
+  };
+  shots.forEach((link, index) => link.addEventListener("click", event => {
+    event.preventDefault();
+    show(index);
+    viewer.showModal();
+  }));
+  viewer.querySelector(".prev").onclick = () => show(current - 1);
+  viewer.querySelector(".next").onclick = () => show(current + 1);
+  viewer.querySelector(".close").onclick = () => viewer.close();
+  viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
+  });
 </script>
 </body>
 </html>
