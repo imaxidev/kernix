@@ -7,7 +7,18 @@
 <meta name="description" content="Kernix optimiza, limpia y cuida tu PC con Windows 10 y 11. Todo se puede deshacer y ningún dato sale de tu equipo.">
 <meta property="og:title" content="Kernix · Optimizador para Windows">
 <meta property="og:description" content="Más rendimiento para jugar y trabajar. Limpieza, sensores, FPS reales, privacidad y más, sin romper nada.">
-<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kernix">
+<meta property="og:url" content="https://imaxidev.github.io/kernix/">
+<meta property="og:image" content="https://imaxidev.github.io/kernix/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0d">
+<link rel="alternate" hreflang="es" href="https://imaxidev.github.io/kernix/">
+<link rel="alternate" hreflang="en" href="https://imaxidev.github.io/kernix/en.html">
+<link rel="alternate" hreflang="pt" href="https://imaxidev.github.io/kernix/pt.html">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +110,34 @@
   .gallery figcaption { color: var(--muted); font-size: 14.5px; margin-top: 12px; }
   .gallery figcaption b { color: var(--text); display: block; font-size: 16px; margin-bottom: 2px; }
 
+  nav .right { display: flex; align-items: center; gap: 18px; }
+  .lang { display: flex; gap: 2px; font: 500 12.5px "JetBrains Mono", monospace; }
+  .lang a { padding: 4px 7px; border-radius: 7px; color: var(--muted); }
+  .lang a:hover { color: var(--text); }
+  html[lang=es] .lang a[hreflang=es], html[lang=en] .lang a[hreflang=en], html[lang=pt] .lang a[hreflang=pt] { color: var(--text); background: var(--line); }
+  .downloads b { color: var(--text); }
+  .warn-link { text-decoration: underline; text-underline-offset: 3px; }
+  .warn-link:hover { color: var(--text); }
+  .smart { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .smart-step { position: relative; }
+  .smart-step > p { margin-top: 10px; color: var(--text); font-size: 14.5px; }
+  .num { position: absolute; top: -10px; left: -10px; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; z-index: 1; }
+  .smart-box { background: #0f5ca8; color: #fff; border-radius: 10px; padding: 18px 18px 16px; display: grid; gap: 10px; font-size: 13px; line-height: 1.45; }
+  .smart-box b { font-size: 17px; font-weight: 600; }
+  .smart-box i { font-style: normal; opacity: .9; }
+  .smart-box u { text-underline-offset: 3px; justify-self: start; outline: 2px solid #ffd54a; outline-offset: 3px; border-radius: 2px; }
+  .smart-box em { font-style: normal; justify-self: end; border: 1px solid rgba(255,255,255,.7); padding: 5px 14px; border-radius: 4px; }
+  .smart-box em.go { outline: 2px solid #ffd54a; outline-offset: 3px; }
+  .smart-box em + em { margin-top: -4px; }
+  .changes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px; }
+  .change { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .change header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .change h3 { font: 500 17px "JetBrains Mono", monospace; color: var(--red); }
+  .change time { color: var(--muted); font-size: 13px; }
+  .change ul { list-style: none; display: grid; gap: 8px; color: #cfcfd8; font-size: 14.5px; }
+  .change li { padding-left: 18px; position: relative; }
+  .change li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+
   /* Seguridad */
   .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
   .trust .card { padding: 22px; }
@@ -124,7 +163,7 @@
 
   @media (max-width: 900px) {
     .grid, .trust { grid-template-columns: 1fr 1fr; }
-    .gallery { grid-template-columns: 1fr; }
+    .gallery, .changes, .smart { grid-template-columns: 1fr; }
     .feature { grid-template-columns: 1fr; gap: 40px; }
     .stats { grid-template-columns: 1fr 1fr; }
     .stat:nth-child(3) { border-left: none; }
@@ -164,9 +203,13 @@
       <a href="#funciones">Funciones</a>
       <a href="#capturas">Capturas</a>
       <a href="#seguridad">Seguridad</a>
+      <a href="#novedades">Novedades</a>
       <a href="#preguntas">Preguntas</a>
     </div>
+    <div class="right">
+      <div class="lang" aria-label="Idioma"><a href="./" hreflang="es">ES</a><a href="en.html" hreflang="en">EN</a><a href="pt.html" hreflang="pt">PT</a></div>
     <a class="btn btn-primary btn-sm download" href="https://github.com/imaxidev/imd-opti-releases/releases/latest/download/IMD-OPTI-win-Setup.exe">Descargar</a>
+    </div>
   </div>
 </nav>
 
@@ -183,7 +226,8 @@
       </a>
       <a class="btn btn-ghost" href="#funciones">Ver qué hace</a>
     </div>
-    <p class="fine">Se actualiza solo · Español, English, Português, 中文, Русский · <a href="https://github.com/imaxidev/imd-opti-releases/releases/latest/download/IMD-OPTI-win-Portable.zip" style="text-decoration:underline">versión portátil</a></p>
+    <p class="fine"><span class="downloads" hidden><b></b> descargas · </span>Se actualiza solo · Español, English, Português, 中文, Русский · <a href="https://github.com/imaxidev/imd-opti-releases/releases/latest/download/IMD-OPTI-win-Portable.zip" style="text-decoration:underline">versión portátil</a></p>
+    <p class="fine"><a href="#aviso" class="warn-link">¿Windows muestra un aviso azul al instalar? Es normal: mirá cómo seguir</a></p>
 
     <div class="stats">
       <div class="stat"><strong>20+</strong><span>herramientas en una</span></div>
@@ -261,12 +305,29 @@
   </div>
 </section>
 
+<section id="novedades" style="padding-top:0" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Novedades</p>
+    <h2>Qué trae cada versión.</h2>
+    <p class="section-lead">Kernix se actualiza solo: si ya lo tenés instalado, estas mejoras te llegan sin hacer nada.</p>
+    <div class="changes"></div>
+    <a class="btn btn-ghost btn-sm" style="margin-top:24px" href="https://github.com/imaxidev/imd-opti-releases/releases">Ver todas las versiones</a>
+  </div>
+</section>
+
 <section id="preguntas" style="padding-top:0">
   <div class="wrap">
     <p class="eyebrow">Preguntas</p>
     <h2>Preguntas frecuentes</h2>
     <div class="faq">
-      <details><summary>Windows dice “Windows protegió su PC” al instalarlo. ¿Es seguro?</summary><p>Sí. El aviso aparece porque el programa todavía no tiene firma digital, algo que Windows muestra con cualquier programa nuevo. Tocá «Más información» y después «Ejecutar de todas formas».</p></details>
+      <details id="aviso" open><summary>Windows dice “Windows protegió su PC” al instalarlo. ¿Es seguro?</summary>
+        <p>Sí. El aviso aparece porque Kernix todavía no tiene una firma digital paga, y Windows lo muestra con cualquier programa nuevo que todavía no conoce. Para seguir son dos clics:</p>
+        <div class="smart">
+          <div class="smart-step"><span class="num">1</span><div class="smart-box" aria-hidden="true"><b>Windows protegió su PC</b><i>Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.</i><u>Más información</u><em>No ejecutar</em></div><p>Tocá «Más información».</p></div>
+          <div class="smart-step"><span class="num">2</span><div class="smart-box" aria-hidden="true"><b>Windows protegió su PC</b><i>Aplicación: IMD-OPTI-win-Setup.exe<br>Editor: Editor desconocido</i><em class="go">Ejecutar de todas formas</em><em>No ejecutar</em></div><p>Tocá «Ejecutar de todas formas».</p></div>
+        </div>
+        <p>El instalador se llama IMD-OPTI porque es el nombre anterior de Kernix; así las PC que ya lo tenían siguen recibiendo las actualizaciones.</p>
+      </details>
       <details><summary>¿Tengo que abrirlo como administrador?</summary><p>No es obligatorio: sin permisos funciona casi todo. Para crear puntos de restauración, ver todos los sensores, medir FPS o limpiar archivos de Windows, usá el botón «Abrir como administrador» dentro del programa.</p></details>
       <details><summary>¿Funciona en notebooks?</summary><p>Sí. En notebooks respeta el plan de energía para no gastar la batería, y muestra el desgaste y los ciclos de carga de la batería.</p></details>
       <details><summary>¿Cómo se actualiza?</summary><p>La versión instalada busca actualizaciones sola al abrirse y se actualiza en segundo plano. La versión portátil no se instala ni se actualiza: hay que bajarla de nuevo.</p></details>
@@ -304,13 +365,57 @@
 </dialog>
 
 <script>
-  // Muestra la última versión publicada (si GitHub no responde, queda la escrita en la página).
-  fetch("https://api.github.com/repos/imaxidev/imd-opti-releases/releases/latest")
+  const lang = document.documentElement.lang;
+  const words = { es: { of: "de" }, en: { of: "of" }, pt: { of: "de" } }[lang];
+
+  // Si alguien entra por primera vez con el navegador en inglés o portugués, va a esa versión de la página.
+  if (lang === "es" && !localStorage.getItem("lang")) {
+    const browser = (navigator.language || "").slice(0, 2);
+    if (browser === "en" || browser === "pt") location.replace(browser + ".html" + location.hash);
+  }
+  document.querySelectorAll(".lang a").forEach(link => link.addEventListener("click", () => localStorage.setItem("lang", link.hreflang)));
+
+  // Una sola consulta a GitHub: última versión, novedades y descargas (si GitHub no responde, queda lo escrito en la página).
+  fetch("https://api.github.com/repos/imaxidev/imd-opti-releases/releases?per_page=100")
     .then(response => response.ok ? response.json() : null)
-    .then(release => {
-      if (!release || !release.tag_name) return;
-      const version = release.tag_name.replace(/^v/, "");
+    .then(releases => {
+      releases = (releases || []).filter(release => !release.draft && !release.prerelease);
+      if (!releases.length) return;
+      const version = releases[0].tag_name.replace(/^v/, "");
       document.querySelectorAll(".version").forEach(element => element.textContent = version);
+
+      // Descargas del instalador y la versión portátil (las actualizaciones automáticas no cuentan).
+      const total = releases.flatMap(release => release.assets)
+        .filter(asset => /Setup\.exe$|Portable\.zip$/.test(asset.name))
+        .reduce((sum, asset) => sum + asset.download_count, 0);
+      if (total >= 100) {
+        const counter = document.querySelector(".downloads");
+        counter.querySelector("b").textContent = "+" + total.toLocaleString(lang);
+        counter.hidden = false;
+      }
+
+      // Novedades: cada versión trae sus notas en tres idiomas («### Español», «### English», «### Português»).
+      const heading = { es: "Español", en: "English", pt: "Português" }[lang];
+      const cards = releases.filter(release => release.body).slice(0, 4).map(release => {
+        const parts = release.body.split(/^###\s*/m);
+        const part = parts.find(text => text.startsWith(heading)) || parts.find(text => text.startsWith("Español")) || release.body;
+        const items = part.split("\n").filter(line => /^\s*[-*]\s+/.test(line)).map(line => line.replace(/^\s*[-*]\s+/, ""));
+        if (!items.length) return null;
+        const card = document.createElement("article");
+        card.className = "change";
+        const header = card.appendChild(document.createElement("header"));
+        header.appendChild(document.createElement("h3")).textContent = release.tag_name;
+        const date = header.appendChild(document.createElement("time"));
+        date.dateTime = release.published_at;
+        date.textContent = new Date(release.published_at).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
+        const list = card.appendChild(document.createElement("ul"));
+        items.forEach(item => list.appendChild(document.createElement("li")).textContent = item);
+        return card;
+      }).filter(Boolean);
+      if (cards.length) {
+        document.querySelector(".changes").append(...cards);
+        document.getElementById("novedades").hidden = false;
+      }
     })
     .catch(() => {});
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -323,7 +428,7 @@
     const image = shots[current].querySelector("img");
     viewer.querySelector("img").src = shots[current].href;
     viewer.querySelector("img").alt = image.alt;
-    viewer.querySelector("figcaption").textContent = image.alt + " · " + (current + 1) + " de " + shots.length;
+    viewer.querySelector("figcaption").textContent = image.alt + " · " + (current + 1) + " " + words.of + " " + shots.length;
   };
   shots.forEach((link, index) => link.addEventListener("click", event => {
     event.preventDefault();
