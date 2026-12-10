@@ -142,6 +142,17 @@
   .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
   .trust .card { padding: 22px; }
 
+  /* Cómo funciona */
+  .spec { margin-top: 48px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+  .spec > div { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 20px 26px; }
+  .spec > div + div { border-top: 1px solid var(--line); }
+  .spec dt { font-weight: 700; }
+  .spec dd { color: var(--muted); font-size: 15px; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .how ul { margin: 12px 0 0 18px; color: var(--muted); font-size: 14.5px; }
+  .how li { margin: 7px 0; }
+  .path { display: inline-block; margin-top: 12px; padding: 6px 10px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--line); font: 13px "JetBrains Mono", monospace; }
+
   /* Preguntas */
   .faq { margin-top: 40px; display: grid; gap: 12px; max-width: 820px; }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
@@ -163,7 +174,8 @@
 
   @media (max-width: 900px) {
     .grid, .trust { grid-template-columns: 1fr 1fr; }
-    .gallery, .changes, .smart { grid-template-columns: 1fr; }
+    .gallery, .changes, .smart, .how { grid-template-columns: 1fr; }
+    .spec > div { grid-template-columns: 1fr; gap: 6px; }
     .feature { grid-template-columns: 1fr; gap: 40px; }
     .stats { grid-template-columns: 1fr 1fr; }
     .stat:nth-child(3) { border-left: none; }
@@ -203,6 +215,7 @@
       <a href="#funciones">Recursos</a>
       <a href="#capturas">Capturas</a>
       <a href="#seguridad">Segurança</a>
+      <a href="#como-funciona">Como funciona</a>
       <a href="#novedades">Novidades</a>
       <a href="#preguntas">Perguntas</a>
     </div>
@@ -301,6 +314,43 @@
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Windows protegido</h3><p>Os arquivos essenciais do sistema não podem ser apagados pelo programa.</p></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></div><h3>Nenhum dado sai</h3><p>Tudo é analisado no seu PC. O Kernix não envia informações para nenhum servidor.</p></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div><h3>Sem truques falsos</h3><p>Não “libera RAM” à força nem mexe no registro às cegas: isso piora o PC.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Como funciona</p>
+    <h2>O que tem dentro do Kernix e o que ele mexe no seu PC.</h2>
+    <p class="section-lead">Para você saber exatamente o que está instalando, sem letras miúdas.</p>
+    <dl class="spec">
+      <div><dt>Com o que é feito</dt><dd>C# com .NET 10 e WPF, a tecnologia da Microsoft para programas de desktop do Windows. Não é Electron nem um site disfarçado de programa: não traz um navegador escondido dentro, por isso abre rápido e usa pouca memória.</dd></div>
+      <div><dt>Ele usa o kernel?</dt><dd>Não. O Kernix é um programa comum, como qualquer outro: não instala drivers próprios nem serviços que fiquem rodando. A única exceção é opcional: para ler a temperatura do processador ele oferece instalar o PawnIO, um driver gratuito, de código aberto e assinado, o mesmo que o LibreHardwareMonitor usa. Só é instalado se você aceitar, e pode ser removido pelas Configurações do Windows como qualquer programa.</dd></div>
+      <div><dt>Permissões</dt><dd>Abre como usuário comum. Só pede permissão de administrador para o que o Windows exige (limpar arquivos do Windows, criar pontos de restauração, mudar serviços) e sempre avisa antes. O Windows mostra o próprio aviso para você aprovar.</dd></div>
+      <div><dt>Onde é instalado</dt><dd>Na sua pasta de usuário, sem mexer em “Arquivos de Programas”. Desinstala pelas Configurações do Windows → Aplicativos, como qualquer programa.</dd></div>
+      <div><dt>Ferramentas que usa</dt><dd>As oficiais do Windows (PowerShell, DISM, SFC, powercfg, Windows Update e WinGet) e duas bibliotecas conhecidas de código aberto: LibreHardwareMonitor para os sensores e Velopack para as atualizações.</dd></div>
+    </dl>
+    <div class="how">
+      <div class="card"><h3>O que ele lê</h3><p>Para mostrar como está seu PC, sem mudar nada:</p><ul>
+        <li>Programas instalados, programas de inicialização e serviços.</li>
+        <li>Programas abertos, uso do processador e da memória.</li>
+        <li>Sensores: temperaturas, discos e bateria.</li>
+        <li>Quanto ocupam as pastas temporárias e os caches.</li>
+        <li>O nome das extensões do navegador. Nunca seu histórico, suas senhas nem seus arquivos pessoais.</li>
+      </ul></div>
+      <div class="card"><h3>O que ele muda</h3><p>Só quando você clica em um botão, e fica registrado no Histórico:</p><ul>
+        <li>Apaga os temporários, a lixeira e os caches que você escolhe. Nunca documentos, fotos nem arquivos do Windows.</li>
+        <li>Ativa ou desativa programas de inicialização, serviços e ajustes do Windows.</li>
+        <li>Instala, atualiza ou desinstala os programas que você escolhe.</li>
+        <li>O backup só copia: nunca apaga nada no seu pen drive ou disco.</li>
+      </ul><p>O Kernix guarda os próprios dados (configurações, histórico e registro de erros) em uma única pasta:</p><span class="path">%LOCALAPPDATA%\IMD-OPTI</span></div>
+      <div class="card"><h3>Onde ele se conecta</h3><p>Sem contas, sem anúncios e sem telemetria. Ele só se conecta a:</p><ul>
+        <li>GitHub, para procurar e baixar atualizações do Kernix.</li>
+        <li>Cloudflare, só quando você clica em “Medir velocidade”.</li>
+        <li>Servidores da Valve e da Amazon, só quando você mede o ping dos jogos.</li>
+        <li>Microsoft (WinGet e Windows Update), quando você instala programas ou procura drivers.</li>
+        <li>O site da ASUS, para ver se há uma BIOS nova, se sua placa-mãe for ASUS.</li>
+      </ul></div>
     </div>
   </div>
 </section>

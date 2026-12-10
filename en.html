@@ -142,6 +142,17 @@
   .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
   .trust .card { padding: 22px; }
 
+  /* Cómo funciona */
+  .spec { margin-top: 48px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+  .spec > div { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 20px 26px; }
+  .spec > div + div { border-top: 1px solid var(--line); }
+  .spec dt { font-weight: 700; }
+  .spec dd { color: var(--muted); font-size: 15px; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .how ul { margin: 12px 0 0 18px; color: var(--muted); font-size: 14.5px; }
+  .how li { margin: 7px 0; }
+  .path { display: inline-block; margin-top: 12px; padding: 6px 10px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--line); font: 13px "JetBrains Mono", monospace; }
+
   /* Preguntas */
   .faq { margin-top: 40px; display: grid; gap: 12px; max-width: 820px; }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
@@ -163,7 +174,8 @@
 
   @media (max-width: 900px) {
     .grid, .trust { grid-template-columns: 1fr 1fr; }
-    .gallery, .changes, .smart { grid-template-columns: 1fr; }
+    .gallery, .changes, .smart, .how { grid-template-columns: 1fr; }
+    .spec > div { grid-template-columns: 1fr; gap: 6px; }
     .feature { grid-template-columns: 1fr; gap: 40px; }
     .stats { grid-template-columns: 1fr 1fr; }
     .stat:nth-child(3) { border-left: none; }
@@ -203,6 +215,7 @@
       <a href="#funciones">Features</a>
       <a href="#capturas">Screenshots</a>
       <a href="#seguridad">Safety</a>
+      <a href="#como-funciona">How it works</a>
       <a href="#novedades">What's new</a>
       <a href="#preguntas">FAQ</a>
     </div>
@@ -301,6 +314,43 @@
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Windows protected</h3><p>Essential system files can't be deleted from the app.</p></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></div><h3>No data leaves</h3><p>Everything is analyzed on your PC. Kernix doesn't send information to any server.</p></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div><h3>No fake tricks</h3><p>It doesn't force “RAM freeing” or touch the registry blindly: that makes your PC worse.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>What's inside Kernix and what it touches on your PC.</h2>
+    <p class="section-lead">So you know exactly what you're installing, no fine print.</p>
+    <dl class="spec">
+      <div><dt>What it's built with</dt><dd>C# with .NET 10 and WPF, Microsoft's technology for Windows desktop programs. It's not Electron or a website dressed up as a program: there's no hidden browser inside, so it opens fast and uses little memory.</dd></div>
+      <div><dt>Does it use the kernel?</dt><dd>No. Kernix is a regular program like any other: it doesn't install its own drivers or services that keep running. The only exception is optional: to read the processor temperature it offers to install PawnIO, a free, open-source and signed driver, the same one LibreHardwareMonitor uses. It's only installed if you accept, and you can remove it from Windows Settings like any program.</dd></div>
+      <div><dt>Permissions</dt><dd>It opens as a regular user. It only asks for administrator permission for what Windows requires (cleaning Windows files, creating restore points, changing services) and always tells you first. Windows shows its own prompt so you approve it yourself.</dd></div>
+      <div><dt>Where it installs</dt><dd>In your user folder, without touching “Program Files”. You uninstall it from Windows Settings → Apps, like any program.</dd></div>
+      <div><dt>Tools it uses</dt><dd>Windows' official ones (PowerShell, DISM, SFC, powercfg, Windows Update and WinGet) and two well-known open-source libraries: LibreHardwareMonitor for sensors and Velopack for updates.</dd></div>
+    </dl>
+    <div class="how">
+      <div class="card"><h3>What it reads</h3><p>To show you how your PC is doing, without changing anything:</p><ul>
+        <li>Installed programs, startup programs and services.</li>
+        <li>Open programs, processor and memory usage.</li>
+        <li>Sensors: temperatures, disks and battery.</li>
+        <li>How much space temporary folders and caches take.</li>
+        <li>The names of your browser extensions. Never your history, passwords or personal files.</li>
+      </ul></div>
+      <div class="card"><h3>What it changes</h3><p>Only when you click a button, and it's logged in History:</p><ul>
+        <li>Deletes the temporary files, recycle bin and caches you choose. Never documents, photos or Windows files.</li>
+        <li>Turns startup programs, services and Windows settings on or off.</li>
+        <li>Installs, updates or uninstalls the programs you choose.</li>
+        <li>Backup only copies: it never deletes anything on your USB drive or disk.</li>
+      </ul><p>Kernix keeps its own data (settings, history and error log) in a single folder:</p><span class="path">%LOCALAPPDATA%\IMD-OPTI</span></div>
+      <div class="card"><h3>Where it connects</h3><p>No accounts, no ads and no telemetry. It only connects to:</p><ul>
+        <li>GitHub, to check for and download Kernix updates.</li>
+        <li>Cloudflare, only when you click “Test speed”.</li>
+        <li>Valve and Amazon servers, only when you measure game ping.</li>
+        <li>Microsoft (WinGet and Windows Update), when you install programs or look for drivers.</li>
+        <li>ASUS's website, to check for a new BIOS, if your motherboard is ASUS.</li>
+      </ul></div>
     </div>
   </div>
 </section>
